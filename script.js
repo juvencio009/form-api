@@ -8,7 +8,8 @@ form.addEventListener("submit", async (e) => {
   const data = Object.fromEntries(formData.entries());
 
   try {
-    const res = await fetch("http://localhost:3000/enviar", {
+    // Mudança principal: URL do Render
+    const res = await fetch("https://form-api-ub1b.onrender.com/enviar", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data)
@@ -24,4 +25,3 @@ form.addEventListener("submit", async (e) => {
     console.error(err);
   }
 });
-
